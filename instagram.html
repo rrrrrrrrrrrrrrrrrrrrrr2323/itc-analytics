@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram — ITC Analytics</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-icon">ITC</span>
+      <span class="logo-sub">Analytics</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Обзор</span>
+      </a>
+      <a href="instagram.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="gis.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>2GIS</span>
+      </a>
+      <a href="sentiment.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        <span>Тональность</span>
+      </a>
+      <a href="competitors.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg>
+        <span>Конкуренты</span>
+      </a>
+      <a href="recommendations.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Рекомендации</span>
+      </a>
+    </nav>
+    <div class="sidebar__footer"><span class="period-badge">Апрель 2025</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar__title">
+          <h1>Instagram</h1>
+          <p>@it_college_almaty · Октябрь 2024 — Апрель 2025</p>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <a href="https://www.instagram.com/it_college_almaty/" target="_blank" class="ext-link">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Открыть профиль
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI row -->
+    <section class="kpi-grid reveal">
+      <div class="kpi-card kpi-card--instagram">
+        <div class="kpi-card__icon">👥</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Подписчики</span>
+          <span class="kpi-value" data-count="4821">0</span>
+          <span class="kpi-delta positive">+921 (↑23.6%)</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-card--engage">
+        <div class="kpi-card__icon">📈</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Engagement Rate</span>
+          <span class="kpi-value">3.8%</span>
+          <span class="kpi-delta positive">Выше среднего</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-card--gis">
+        <div class="kpi-card__icon">📝</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Всего публикаций</span>
+          <span class="kpi-value" data-count="84">0</span>
+          <span class="kpi-delta positive">За 6 месяцев</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-card--positive">
+        <div class="kpi-card__icon">🔖</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Среднее сохранений</span>
+          <span class="kpi-value" data-count="97">0</span>
+          <span class="kpi-delta positive">На пост</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-row reveal">
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <h2>Динамика подписчиков</h2>
+          <span class="chart-period">6 месяцев</span>
+        </div>
+        <canvas id="subsChart" height="110"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Типы контента</h2>
+          <span class="chart-period">Распределение</span>
+        </div>
+        <canvas id="ctChart"></canvas>
+      </div>
+    </section>
+
+    <section class="charts-row reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Лайки по месяцам</h2>
+          <span class="chart-period">Среднее на пост</span>
+        </div>
+        <canvas id="likesChart" height="140"></canvas>
+      </div>
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <h2>Активность по дням недели</h2>
+          <span class="chart-period">Средн. постов</span>
+        </div>
+        <canvas id="actChart" height="110"></canvas>
+      </div>
+    </section>
+
+    <section class="table-section reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Топ публикации</h2>
+          <span class="chart-period">По охвату</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Описание</th><th>Тип</th><th>❤️ Лайки</th><th>💬 Комм.</th><th>🔖 Сохр.</th><th>👁 Охват</th><th>Дата</th></tr></thead>
+            <tbody id="postsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>ITC Analytics · Instagram · Апрель 2025</span></footer>
+  </main>
+
+  <script src="data/mockData.js"></script>
+  <script>
+    // Charts
+    document.addEventListener('DOMContentLoaded', () => {
+      const opts = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: '#161a28', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1, titleColor: '#e8eaf2', bodyColor: '#7a82a0', padding: 10, cornerRadius: 8 }
+        }
+      };
+
+      // Subscribers
+      const sg = document.getElementById('subsChart').getContext('2d');
+      const grad = sg.createLinearGradient(0,0,0,200);
+      grad.addColorStop(0,'rgba(225,48,108,0.3)');
+      grad.addColorStop(1,'rgba(225,48,108,0)');
+      new Chart(sg, { type:'line', data:{ labels: DATA.subscribers.labels, datasets:[{ data: DATA.subscribers.values, borderColor:'#e1306c', borderWidth:2.5, backgroundColor:grad, fill:true, tension:0.45, pointBackgroundColor:'#e1306c', pointRadius:4 }] }, options:{...opts, scales:{ x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}} }} });
+
+      // Content type
+      new Chart(document.getElementById('ctChart'), { type:'doughnut', data:{ labels: DATA.contentTypes.labels, datasets:[{ data: DATA.contentTypes.values, backgroundColor:['#63b3ed','#e1306c','#f6ad55','#b794f4'], borderWidth:0, hoverOffset:8 }] }, options:{...opts, cutout:'68%', plugins:{...opts.plugins, legend:{display:true,position:'bottom',labels:{color:'#7a82a0',padding:12,font:{size:12},usePointStyle:true}}}} });
+
+      // Likes by month
+      new Chart(document.getElementById('likesChart'), { type:'bar', data:{ labels: DATA.subscribers.labels, datasets:[{ data:[120,145,178,210,235,260,278], backgroundColor:'rgba(225,48,108,0.3)', borderColor:'#e1306c', borderWidth:2, borderRadius:6, borderSkipped:false }] }, options:{...opts, scales:{ x:{grid:{display:false},ticks:{color:'#7a82a0'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}} }} });
+
+      // Activity
+      new Chart(document.getElementById('actChart'), { type:'bar', data:{ labels: DATA.activity.labels, datasets:[{ data: DATA.activity.values, backgroundColor: DATA.activity.values.map((v,i)=>i===3?'#e1306c':'rgba(225,48,108,0.2)'), borderRadius:6, borderSkipped:false }] }, options:{...opts, scales:{ x:{grid:{display:false},ticks:{color:'#7a82a0'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}} }} });
+
+      // Table
+      const postsBody = document.getElementById('postsBody');
+      const typeClass = { 'Фото':'photo','Видео':'video','Reels':'reel','Stories':'story' };
+      DATA.topPosts.forEach((p,i)=>{
+        const cls = typeClass[p.type]||'photo';
+        const d = new Date(p.date).toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'});
+        postsBody.insertAdjacentHTML('beforeend',`<tr><td><span class="rank-num">#${i+1}</span></td><td>${p.desc}</td><td><span class="badge badge--${cls}">${p.type}</span></td><td>${p.likes.toLocaleString('ru')}</td><td>${p.comments}</td><td>${p.saves}</td><td><strong>${p.reach.toLocaleString('ru')}</strong></td><td style="color:var(--text-muted)">${d}</td></tr>`);
+      });
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2GIS — ITC Analytics</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .reviews-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+    .review-card  { background:var(--bg-card2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; }
+    .review-card__stars { color:var(--accent2); font-size:14px; margin-bottom:8px; }
+    .review-card__text  { font-size:13px; color:var(--text-muted); line-height:1.6; }
+    .review-card__meta  { margin-top:10px; font-size:11px; color:var(--text-dim); }
+    .tags-wrap { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag-pill { background:var(--bg-card2); border:1px solid var(--border); border-radius:99px; padding:5px 14px; font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:6px; }
+    .tag-pill strong { color:var(--text); }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo"><span class="logo-icon">ITC</span><span class="logo-sub">Analytics</span></div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Обзор</span></a>
+      <a href="instagram.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
+      <a href="gis.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>2GIS</span></a>
+      <a href="sentiment.html" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Тональность</span></a>
+      <a href="competitors.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg><span>Конкуренты</span></a>
+      <a href="recommendations.html" class="nav-item"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Рекомендации</span></a>
+    </nav>
+    <div class="sidebar__footer"><span class="period-badge">Апрель 2025</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar__title"><h1>2GIS</h1><p>ITC Алматы · 187 отзывов</p></div>
+      </div>
+      <div class="topbar__right">
+        <a href="https://2gis.kz/almaty/firm/70000001040563276" target="_blank" class="ext-link">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Открыть 2GIS
+        </a>
+      </div>
+    </header>
+
+    <section class="kpi-grid reveal">
+      <div class="kpi-card kpi-card--gis">
+        <div class="kpi-card__icon">⭐</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Рейтинг</span>
+          <span class="kpi-value">4.3</span>
+          <span class="kpi-delta positive">из 5 звёзд</span>
+        </div>
+        <div class="stars-row">★★★★☆</div>
+      </div>
+      <div class="kpi-card kpi-card--engage">
+        <div class="kpi-card__icon">💬</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Всего отзывов</span>
+          <span class="kpi-value" data-count="187">0</span>
+          <span class="kpi-delta neutral">За всё время</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-card--positive">
+        <div class="kpi-card__icon">✅</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Позитивные</span>
+          <span class="kpi-value">74%</span>
+          <span class="kpi-delta positive">Хороший показатель</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-card--instagram">
+        <div class="kpi-card__icon">📅</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Новых за 6 мес.</span>
+          <span class="kpi-value" data-count="43">0</span>
+          <span class="kpi-delta positive">+29.5% к прошлому</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="charts-row reveal">
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <h2>Динамика отзывов и рейтинга</h2>
+          <span class="chart-period">По месяцам</span>
+        </div>
+        <canvas id="gisTimeChart" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Распределение оценок</h2>
+          <span class="chart-period">187 отзывов</span>
+        </div>
+        <canvas id="gisRatingChart"></canvas>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="chart-card" style="margin-bottom:16px">
+        <div class="chart-card__header">
+          <h2>Популярные темы</h2>
+          <span class="chart-period">Что упоминают</span>
+        </div>
+        <div class="tags-wrap" id="tagCloud"></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Примеры отзывов</h2>
+          <span class="chart-period">2GIS</span>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>ITC Analytics · 2GIS · Апрель 2025</span></footer>
+  </main>
+
+  <script src="data/mockData.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const opts = { responsive:true, maintainAspectRatio:true, plugins:{ legend:{display:false}, tooltip:{backgroundColor:'#161a28',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,titleColor:'#e8eaf2',bodyColor:'#7a82a0',padding:10,cornerRadius:8} } };
+
+      // Time chart (combo)
+      new Chart(document.getElementById('gisTimeChart'), {
+        type:'bar',
+        data:{
+          labels:['Окт','Ноя','Дек','Янв','Фев','Мар','Апр'],
+          datasets:[
+            { type:'bar',  label:'Новые отзывы', data:[18,22,28,25,31,34,29], backgroundColor:'rgba(56,161,105,0.25)', borderColor:'#38a169', borderWidth:2, borderRadius:6, yAxisID:'y' },
+            { type:'line', label:'Рейтинг', data:[4.1,4.1,4.2,4.2,4.3,4.3,4.3], borderColor:'#f6ad55', borderWidth:2.5, pointBackgroundColor:'#f6ad55', pointRadius:4, tension:0.4, yAxisID:'y2' }
+          ]
+        },
+        options:{...opts, scales:{
+          x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}},
+          y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'},position:'left'},
+          y2:{grid:{display:false},ticks:{color:'#f6ad55',font:{size:11}},position:'right',min:3.5,max:5}
+        }, plugins:{...opts.plugins, legend:{display:true,position:'bottom',labels:{color:'#7a82a0',font:{size:11},usePointStyle:true}}}}
+      });
+
+      // Rating doughnut
+      new Chart(document.getElementById('gisRatingChart'), {
+        type:'doughnut',
+        data:{
+          labels: DATA.gisRatings.labels,
+          datasets:[{ data: DATA.gisRatings.values, backgroundColor:['#48bb78','#68d391','#f6ad55','#fc8181','#e53e3e'], borderWidth:0, hoverOffset:6 }]
+        },
+        options:{...opts, cutout:'60%', plugins:{...opts.plugins, legend:{display:true,position:'bottom',labels:{color:'#7a82a0',padding:10,font:{size:11},usePointStyle:true}}}}
+      });
+
+      // Tags
+      const tags = [
+        {label:'Хорошие преподаватели', count:58}, {label:'Современное оборудование', count:44},
+        {label:'Интересные программы', count:37}, {label:'Удобное расположение', count:32},
+        {label:'Практика', count:29}, {label:'Дружественная атмосфера', count:26},
+        {label:'Стоимость обучения', count:18}, {label:'Поступление', count:15},
+      ];
+      const tagCloud = document.getElementById('tagCloud');
+      tags.forEach(t => {
+        tagCloud.insertAdjacentHTML('beforeend',`<div class="tag-pill"><strong>${t.count}</strong>${t.label}</div>`);
+      });
+
+      // Reviews
+      const reviews = [
+        { stars:5, text:'Очень доволен обучением! Преподаватели профессионалы своего дела, программа современная. Рекомендую всем кто хочет работать в IT.', author:'Арман К.', date:'Март 2025' },
+        { stars:4, text:'Хороший колледж, много практики. Есть небольшие организационные моменты, но в целом всё на уровне.', author:'Диана С.', date:'Фев 2025' },
+        { stars:5, text:'Поступила в прошлом году, очень нравится атмосфера и подход к студентам. Лаборатории хорошо оснащены.', author:'Айгерим М.', date:'Янв 2025' },
+        { stars:3, text:'В целом неплохо, но хотелось бы больше стажировок в реальных компаниях. Теории достаточно, практики маловато.', author:'Темирлан Д.', date:'Дек 2024' },
+        { stars:5, text:'Лучший IT-колледж в Алматы! Уже работаю по специальности ещё на 3 курсе.', author:'Жандос А.', date:'Ноя 2024' },
+        { stars:4, text:'Современные технологии, хорошие преподаватели. Рекомендую тем кто хочет развиваться в сфере IT.', author:'Камила Н.', date:'Окт 2024' },
+      ];
+      const grid = document.getElementById('reviewsGrid');
+      reviews.forEach(r => {
+        const stars = '★'.repeat(r.stars) + '☆'.repeat(5-r.stars);
+        grid.insertAdjacentHTML('beforeend',`
+          <div class="review-card">
+            <div class="review-card__stars">${stars}</div>
+            <div class="review-card__text">${r.text}</div>
+            <div class="review-card__meta">${r.author} · ${r.date}</div>
+          </div>
+        `);
+      });
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

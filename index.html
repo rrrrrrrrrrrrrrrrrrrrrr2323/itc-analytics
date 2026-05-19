@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITC Analytics — Социальные сети</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR NAV -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo">
+      <span class="logo-icon">ITC</span>
+      <span class="logo-sub">Analytics</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item active" data-tooltip="Обзор">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Обзор</span>
+      </a>
+      <a href="instagram.html" class="nav-item" data-tooltip="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="gis.html" class="nav-item" data-tooltip="2GIS">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>2GIS</span>
+      </a>
+      <a href="sentiment.html" class="nav-item" data-tooltip="Тональность">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        <span>Тональность</span>
+      </a>
+      <a href="competitors.html" class="nav-item" data-tooltip="Конкуренты">
+        <svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg>
+        <span>Конкуренты</span>
+      </a>
+      <a href="recommendations.html" class="nav-item" data-tooltip="Рекомендации">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Рекомендации</span>
+      </a>
+    </nav>
+    <div class="sidebar__footer">
+      <span class="period-badge">Апрель 2025</span>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar__title">
+          <h1>Панель аналитики</h1>
+          <p>Октябрь 2024 — Апрель 2025 · Имитационная модель</p>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <a href="https://www.instagram.com/it_college_almaty/" target="_blank" class="ext-link">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @it_college_almaty
+        </a>
+        <a href="https://2gis.kz/almaty/firm/70000001040563276" target="_blank" class="ext-link">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          2GIS · ITC
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid reveal">
+      <div class="kpi-card kpi-card--instagram">
+        <div class="kpi-card__icon">📸</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Подписчики Instagram</span>
+          <span class="kpi-value" data-count="4821">0</span>
+          <span class="kpi-delta positive">+921 за 6 месяцев ↑</span>
+        </div>
+        <div class="kpi-card__spark" id="spark-subs"></div>
+      </div>
+      <div class="kpi-card kpi-card--gis">
+        <div class="kpi-card__icon">⭐</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Рейтинг 2GIS</span>
+          <span class="kpi-value">4.3 ★</span>
+          <span class="kpi-delta neutral">187 отзывов</span>
+        </div>
+        <div class="stars-row">★★★★☆</div>
+      </div>
+      <div class="kpi-card kpi-card--engage">
+        <div class="kpi-card__icon">📈</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Engagement Rate</span>
+          <span class="kpi-value">3.8%</span>
+          <span class="kpi-delta positive">Выше среднего ↑</span>
+        </div>
+        <div class="gauge-wrap"><canvas id="gaugeChart"></canvas></div>
+      </div>
+      <div class="kpi-card kpi-card--positive">
+        <div class="kpi-card__icon">💬</div>
+        <div class="kpi-card__body">
+          <span class="kpi-label">Позитивные отзывы</span>
+          <span class="kpi-value" data-count="68">0</span><span class="kpi-value">%</span>
+          <span class="kpi-delta positive">Instagram + 2GIS</span>
+        </div>
+        <div class="progress-ring-wrap"><svg class="progress-ring" viewBox="0 0 60 60"><circle class="ring-bg" cx="30" cy="30" r="24"/><circle class="ring-fill" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="48" /></svg></div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="charts-row reveal">
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <h2>Рост подписчиков</h2>
+          <span class="chart-period">6 месяцев</span>
+        </div>
+        <canvas id="subscribersChart" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Типы контента</h2>
+          <span class="chart-period">Распределение</span>
+        </div>
+        <canvas id="contentTypeChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ACTIVITY + SENTIMENT ROW -->
+    <section class="charts-row reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Активность по дням</h2>
+          <span class="chart-period">Среднее постов</span>
+        </div>
+        <canvas id="activityChart" height="140"></canvas>
+      </div>
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header">
+          <h2>Тональность отзывов</h2>
+          <span class="chart-period">Instagram + 2GIS</span>
+        </div>
+        <div class="sentiment-bars">
+          <div class="sent-row">
+            <span class="sent-label">Instagram</span>
+            <div class="sent-bar-group">
+              <div class="sent-bar sent-bar--pos" style="width:62%"><span>62% позитив</span></div>
+              <div class="sent-bar sent-bar--neu" style="width:24%"><span>24%</span></div>
+              <div class="sent-bar sent-bar--neg" style="width:14%"><span>14%</span></div>
+            </div>
+          </div>
+          <div class="sent-row">
+            <span class="sent-label">2GIS</span>
+            <div class="sent-bar-group">
+              <div class="sent-bar sent-bar--pos" style="width:74%"><span>74% позитив</span></div>
+              <div class="sent-bar sent-bar--neu" style="width:15%"><span>15%</span></div>
+              <div class="sent-bar sent-bar--neg" style="width:11%"><span>11%</span></div>
+            </div>
+          </div>
+        </div>
+        <canvas id="sentimentChart" height="100"></canvas>
+      </div>
+    </section>
+
+    <!-- TOP POSTS TABLE -->
+    <section class="table-section reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Топ публикации Instagram</h2>
+          <span class="chart-period">По охвату</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="postsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Описание</th>
+                <th>Тип</th>
+                <th>❤️ Лайки</th>
+                <th>💬 Комм.</th>
+                <th>🔖 Сохр.</th>
+                <th>👁 Охват</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="postsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITOR TABLE -->
+    <section class="table-section reveal">
+      <div class="chart-card">
+        <div class="chart-card__header">
+          <h2>Сравнение с конкурентами</h2>
+          <span class="chart-period">IT-колледжи Алматы</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="compTable">
+            <thead>
+              <tr>
+                <th>Колледж</th>
+                <th>Подписчики</th>
+                <th>ER%</th>
+                <th>2GIS ★</th>
+                <th>Отзывы</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="compBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>ITC Analytics Dashboard · Апрель 2025 · Имитационная модель данных</span>
+    </footer>
+  </main>
+
+  <script src="data/mockData.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/tables.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

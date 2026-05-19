@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конкуренты — ITC Analytics</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo"><span class="logo-icon">ITC</span><span class="logo-sub">Analytics</span></div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Обзор</span></a>
+      <a href="instagram.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
+      <a href="gis.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>2GIS</span></a>
+      <a href="sentiment.html" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Тональность</span></a>
+      <a href="competitors.html" class="nav-item active"><svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg><span>Конкуренты</span></a>
+      <a href="recommendations.html" class="nav-item"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Рекомендации</span></a>
+    </nav>
+    <div class="sidebar__footer"><span class="period-badge">Апрель 2025</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar__title"><h1>Конкуренты</h1><p>IT-колледжи Алматы · Сравнительный анализ</p></div>
+      </div>
+    </header>
+
+    <section class="charts-row reveal">
+      <div class="chart-card chart-card--wide">
+        <div class="chart-card__header"><h2>Подписчики Instagram</h2><span class="chart-period">Сравнение</span></div>
+        <canvas id="compSubsChart" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Engagement Rate</h2><span class="chart-period">%</span></div>
+        <canvas id="compErChart"></canvas>
+      </div>
+    </section>
+
+    <section class="table-section reveal">
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Сводная таблица</h2><span class="chart-period">Instagram + 2GIS</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Колледж</th><th>Подписчики</th><th>ER%</th><th>2GIS ★</th><th>Отзывы</th><th>Статус</th></tr></thead>
+            <tbody id="compBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>ITC Analytics · Конкуренты · Апрель 2025</span></footer>
+  </main>
+
+  <script src="data/mockData.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const opts = { responsive:true, maintainAspectRatio:true, plugins:{ legend:{display:false}, tooltip:{backgroundColor:'#161a28',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,titleColor:'#e8eaf2',bodyColor:'#7a82a0',padding:10,cornerRadius:8} } };
+      const sorted = [...DATA.competitors].sort((a,b)=>b.subs-a.subs);
+
+      new Chart(document.getElementById('compSubsChart'), {
+        type:'bar',
+        data:{ labels:sorted.map(c=>c.name), datasets:[{ data:sorted.map(c=>c.subs), backgroundColor:sorted.map(c=>c.isItc?'#63b3ed':'rgba(99,179,237,0.2)'), borderColor:sorted.map(c=>c.isItc?'#63b3ed':'rgba(99,179,237,0.4)'), borderWidth:2, borderRadius:8, borderSkipped:false }] },
+        options:{...opts, scales:{ x:{grid:{display:false},ticks:{color:'#7a82a0',font:{size:11}}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}} }}
+      });
+
+      new Chart(document.getElementById('compErChart'), {
+        type:'bar',
+        data:{ labels:sorted.map(c=>c.name), datasets:[{ data:sorted.map(c=>c.er), backgroundColor:sorted.map(c=>c.isItc?'#f6ad55':'rgba(246,173,85,0.2)'), borderColor:sorted.map(c=>c.isItc?'#f6ad55':'rgba(246,173,85,0.4)'), borderWidth:2, borderRadius:8, borderSkipped:false }] },
+        options:{...opts, indexAxis:'y', scales:{ x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}}, y:{grid:{display:false},ticks:{color:'#7a82a0',font:{size:11}}} }}
+      });
+
+      const compBody = document.getElementById('compBody');
+      sorted.forEach(c => {
+        compBody.insertAdjacentHTML('beforeend',`
+          <tr ${c.isItc?'style="background:rgba(99,179,237,0.04)"':''}>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.subs.toLocaleString('ru')}</td>
+            <td style="color:${c.er>=3.5?'var(--accent3)':'var(--text-muted)'}">${c.er}%</td>
+            <td>${c.gis} ★</td>
+            <td>${c.reviews}</td>
+            <td><span class="badge ${c.isItc?'badge--itc':'badge--comp'}">${c.isItc?'✦ Мы':'Конкурент'}</span></td>
+          </tr>
+        `);
+      });
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

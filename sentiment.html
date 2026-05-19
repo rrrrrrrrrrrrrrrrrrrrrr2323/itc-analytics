@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тональность — ITC Analytics</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .comment-tabs { display:flex; gap:8px; margin-bottom:20px; }
+    .tab-btn { background:var(--bg-card2); border:1px solid var(--border); color:var(--text-muted); padding:7px 18px; border-radius:99px; font-size:12.5px; font-weight:600; cursor:pointer; transition:all .2s; font-family:var(--font-body); }
+    .tab-btn.active { background:rgba(99,179,237,0.1); border-color:rgba(99,179,237,0.3); color:var(--accent); }
+    .comments-list { display:flex; flex-direction:column; gap:10px; }
+    .comment-item { display:flex; gap:12px; padding:14px; background:var(--bg-card2); border-radius:var(--radius-sm); border-left:3px solid; }
+    .comment-item.pos { border-left-color:var(--accent3); }
+    .comment-item.neg { border-left-color:var(--accent4); }
+    .comment-item.neu { border-left-color:#667080; }
+    .comment-icon { font-size:18px; flex-shrink:0; }
+    .comment-body { flex:1; }
+    .comment-text { font-size:13px; color:var(--text); }
+    .comment-meta { font-size:11px; color:var(--text-dim); margin-top:5px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo"><span class="logo-icon">ITC</span><span class="logo-sub">Analytics</span></div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Обзор</span></a>
+      <a href="instagram.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
+      <a href="gis.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>2GIS</span></a>
+      <a href="sentiment.html" class="nav-item active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Тональность</span></a>
+      <a href="competitors.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg><span>Конкуренты</span></a>
+      <a href="recommendations.html" class="nav-item"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Рекомендации</span></a>
+    </nav>
+    <div class="sidebar__footer"><span class="period-badge">Апрель 2025</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar__title"><h1>Тональность отзывов</h1><p>Позитив / Нейтраль / Негатив · Instagram + 2GIS</p></div>
+      </div>
+    </header>
+
+    <section class="kpi-grid reveal">
+      <div class="kpi-card kpi-card--positive"><div class="kpi-card__icon">✅</div><div class="kpi-card__body"><span class="kpi-label">Позитивные (Instagram)</span><span class="kpi-value">62%</span><span class="kpi-delta positive">Хорошо ↑</span></div></div>
+      <div class="kpi-card kpi-card--gis"><div class="kpi-card__icon">✅</div><div class="kpi-card__body"><span class="kpi-label">Позитивные (2GIS)</span><span class="kpi-value">74%</span><span class="kpi-delta positive">Отлично ↑</span></div></div>
+      <div class="kpi-card kpi-card--engage"><div class="kpi-card__icon">➖</div><div class="kpi-card__body"><span class="kpi-label">Нейтральные</span><span class="kpi-value">~20%</span><span class="kpi-delta neutral">Среднее</span></div></div>
+      <div class="kpi-card kpi-card--instagram"><div class="kpi-card__icon">❌</div><div class="kpi-card__body"><span class="kpi-label">Негативные</span><span class="kpi-value">~12%</span><span class="kpi-delta neutral">Требует внимания</span></div></div>
+    </section>
+
+    <section class="charts-row reveal">
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Instagram — тональность</h2><span class="chart-period">Комментарии</span></div>
+        <canvas id="igSentChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>2GIS — тональность</h2><span class="chart-period">Отзывы</span></div>
+        <canvas id="gisSentChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Динамика тональности</h2><span class="chart-period">По месяцам</span></div>
+        <canvas id="sentTrendChart" height="180"></canvas>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Примеры комментариев</h2><span class="chart-period">Instagram + 2GIS</span></div>
+        <div class="comment-tabs">
+          <button class="tab-btn active" data-filter="all">Все</button>
+          <button class="tab-btn" data-filter="pos">✅ Позитивные</button>
+          <button class="tab-btn" data-filter="neg">❌ Негативные</button>
+          <button class="tab-btn" data-filter="neu">➖ Нейтральные</button>
+        </div>
+        <div class="comments-list" id="commentsList"></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>ITC Analytics · Тональность · Апрель 2025</span></footer>
+  </main>
+
+  <script src="data/mockData.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const opts = { responsive:true, maintainAspectRatio:true, plugins:{ legend:{display:true,position:'bottom',labels:{color:'#7a82a0',padding:12,font:{size:11},usePointStyle:true}}, tooltip:{backgroundColor:'#161a28',borderColor:'rgba(255,255,255,0.08)',borderWidth:1,titleColor:'#e8eaf2',bodyColor:'#7a82a0',padding:10,cornerRadius:8} } };
+
+      const sentColors = ['#68d391','#667080','#fc8181'];
+
+      new Chart(document.getElementById('igSentChart'), { type:'doughnut', data:{ labels:['Позитив','Нейтраль','Негатив'], datasets:[{ data:[62,24,14], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] }, options:{...opts, cutout:'62%'} });
+      new Chart(document.getElementById('gisSentChart'), { type:'doughnut', data:{ labels:['Позитив','Нейтраль','Негатив'], datasets:[{ data:[74,15,11], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] }, options:{...opts, cutout:'62%'} });
+
+      new Chart(document.getElementById('sentTrendChart'), {
+        type:'line',
+        data:{ labels:['Окт','Ноя','Дек','Янв','Фев','Мар','Апр'], datasets:[
+          { label:'Позитив', data:[58,60,61,63,64,66,68], borderColor:'#68d391', borderWidth:2.5, tension:0.45, pointRadius:3, pointBackgroundColor:'#68d391', fill:false },
+          { label:'Нейтраль',data:[26,25,24,23,22,21,20], borderColor:'#667080', borderWidth:2, tension:0.45, pointRadius:3, pointBackgroundColor:'#667080', fill:false },
+          { label:'Негатив', data:[16,15,15,14,14,13,12], borderColor:'#fc8181', borderWidth:2, tension:0.45, pointRadius:3, pointBackgroundColor:'#fc8181', fill:false },
+        ]},
+        options:{...opts, scales:{ x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}}, y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#7a82a0'}} }}
+      });
+
+      // Comments
+      const comments = [
+        { type:'pos', icon:'✅', text:'Очень крутой колледж! Преподаватели на уровне, всегда готовы помочь. Лаборатории современные.', src:'Instagram', date:'Апр 2025' },
+        { type:'pos', icon:'✅', text:'Поступил сюда и не пожалел ни разу. Много практики, реальные проекты. Уже нашёл стажировку.', src:'2GIS', date:'Мар 2025' },
+        { type:'pos', icon:'✅', text:'Лучшее место для изучения IT в Алматы! Атмосфера, коллектив, преподаватели — всё на высшем уровне.', src:'Instagram', date:'Фев 2025' },
+        { type:'neg', icon:'❌', text:'Немного разочарован организацией расписания — бывают накладки. Сами предметы хорошие, но логистика хромает.', src:'2GIS', date:'Янв 2025' },
+        { type:'neg', icon:'❌', text:'Хотелось бы больше взаимодействия с реальными компаниями и работодателями.', src:'Instagram', date:'Дек 2024' },
+        { type:'neu', icon:'➖', text:'Обычный колледж, ничего особенного. Программа стандартная, преподаватели разные бывают.', src:'2GIS', date:'Ноя 2024' },
+        { type:'neu', icon:'➖', text:'Нормально. Учиться можно. Специальность интересная, но могли бы добавить больше практических занятий.', src:'Instagram', date:'Окт 2024' },
+      ];
+
+      const list = document.getElementById('commentsList');
+      const render = (filter) => {
+        list.innerHTML = '';
+        comments.filter(c => filter==='all' || c.type===filter).forEach(c => {
+          list.insertAdjacentHTML('beforeend',`
+            <div class="comment-item ${c.type}">
+              <div class="comment-icon">${c.icon}</div>
+              <div class="comment-body">
+                <div class="comment-text">${c.text}</div>
+                <div class="comment-meta">${c.src} · ${c.date}</div>
+              </div>
+            </div>
+          `);
+        });
+      };
+      render('all');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          render(btn.dataset.filter);
+        });
+      });
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

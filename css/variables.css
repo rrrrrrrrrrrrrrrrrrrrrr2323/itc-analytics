@@ -1,0 +1,33 @@
+/* css/variables.css */
+:root {
+  --bg:        #0a0c12;
+  --bg-card:   #111420;
+  --bg-card2:  #161a28;
+  --border:    rgba(255,255,255,0.06);
+  --border-glow: rgba(99,179,237,0.18);
+
+  --text:      #e8eaf2;
+  --text-muted:#7a82a0;
+  --text-dim:  #4a5068;
+
+  --accent:    #63b3ed;
+  --accent2:   #f6ad55;
+  --accent3:   #68d391;
+  --accent4:   #fc8181;
+  --accent5:   #b794f4;
+
+  --instagram: #e1306c;
+  --gis:       #38a169;
+  --engage:    #3182ce;
+  --positive:  #48bb78;
+
+  --sidebar-w: 220px;
+  --radius:    14px;
+  --radius-sm: 8px;
+
+  --shadow:    0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}

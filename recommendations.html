@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рекомендации — ITC Analytics</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/charts.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    .rec-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; margin-bottom:24px; }
+    .rec-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s; }
+    .rec-card:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
+    .rec-card__tag { font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:12px; padding:3px 10px; border-radius:99px; display:inline-block; }
+    .tag-high { background:rgba(252,129,129,0.12); color:var(--accent4); border:1px solid rgba(252,129,129,0.25); }
+    .tag-med  { background:rgba(246,173,85,0.12);  color:var(--accent2); border:1px solid rgba(246,173,85,0.25); }
+    .tag-low  { background:rgba(99,179,237,0.12);  color:var(--accent);  border:1px solid rgba(99,179,237,0.25); }
+    .rec-card h3 { font-size:16px; font-weight:700; margin-bottom:10px; color:var(--text); }
+    .rec-card p  { font-size:13px; color:var(--text-muted); line-height:1.65; }
+    .rec-card__icon { font-size:28px; margin-bottom:14px; }
+    .rec-card::before { content:''; position:absolute; top:0;left:0;right:0;height:2px; border-radius:var(--radius) var(--radius) 0 0; }
+    .rec-card.high::before { background:var(--accent4); }
+    .rec-card.med::before  { background:var(--accent2); }
+    .rec-card.low::before  { background:var(--accent); }
+    .section-label { font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:14px; display:block; }
+    .impact-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+    .impact-table th { text-align:left; padding:9px 14px; font-size:11px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; background:var(--bg-card2); border-bottom:1px solid var(--border); }
+    .impact-table td { padding:10px 14px; border-bottom:1px solid var(--border); color:var(--text); }
+    .impact-table tr:last-child td { border-bottom:none; }
+    .impact-bar { height:6px; border-radius:99px; background:var(--bg-card2); overflow:hidden; margin-top:4px; }
+    .impact-bar div { height:100%; border-radius:99px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__logo"><span class="logo-icon">ITC</span><span class="logo-sub">Analytics</span></div>
+    <nav class="sidebar__nav">
+      <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Обзор</span></a>
+      <a href="instagram.html" class="nav-item"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a>
+      <a href="gis.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>2GIS</span></a>
+      <a href="sentiment.html" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg><span>Тональность</span></a>
+      <a href="competitors.html" class="nav-item"><svg viewBox="0 0 24 24"><polyline points="18 20 22 16 18 12"/><line x1="2" y1="16" x2="22" y2="16"/><polyline points="6 4 2 8 6 12"/><line x1="22" y1="8" x2="2" y2="8"/></svg><span>Конкуренты</span></a>
+      <a href="recommendations.html" class="nav-item active"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Рекомендации</span></a>
+    </nav>
+    <div class="sidebar__footer"><span class="period-badge">Апрель 2025</span></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar__title"><h1>Рекомендации</h1><p>Instagram + 2GIS · Стратегия улучшений</p></div>
+      </div>
+    </header>
+
+    <span class="section-label reveal">🔴 Высокий приоритет</span>
+    <div class="rec-grid reveal">
+      <div class="rec-card high">
+        <div class="rec-card__icon">📹</div>
+        <div class="rec-card__tag tag-high">Высокий приоритет</div>
+        <h3>Увеличить долю Reels</h3>
+        <p>Reels показывают наибольший органический охват. Рекомендуется увеличить их долю с 28% до 40–45% от общего контента. Упор на образовательный и вдохновляющий контент.</p>
+      </div>
+      <div class="rec-card high">
+        <div class="rec-card__icon">⭐</div>
+        <div class="rec-card__tag tag-high">Высокий приоритет</div>
+        <h3>Работа с отзывами на 2GIS</h3>
+        <p>Отвечать на все отзывы в течение 48 часов. Особое внимание — на негативные (11%). Благодарить за позитивные, предлагать решения по жалобам. Цель: рейтинг 4.5+.</p>
+      </div>
+    </div>
+
+    <span class="section-label reveal">🟡 Средний приоритет</span>
+    <div class="rec-grid reveal">
+      <div class="rec-card med">
+        <div class="rec-card__icon">📅</div>
+        <div class="rec-card__tag tag-med">Средний приоритет</div>
+        <h3>Оптимизировать расписание постов</h3>
+        <p>Данные показывают пик активности в четверг. Рекомендуется планировать ключевые публикации на вторник–четверг. Минимизировать посты в воскресенье (низкий ER).</p>
+      </div>
+      <div class="rec-card med">
+        <div class="rec-card__icon">🤝</div>
+        <div class="rec-card__tag tag-med">Средний приоритет</div>
+        <h3>Программа «Студенческие амбассадоры»</h3>
+        <p>Создать сеть студентов-блогеров для органического продвижения. 5–10 активных студентов с собственной аудиторией способны значительно ускорить рост подписчиков.</p>
+      </div>
+      <div class="rec-card med">
+        <div class="rec-card__icon">💬</div>
+        <div class="rec-card__tag tag-med">Средний приоритет</div>
+        <h3>Активный сбор отзывов</h3>
+        <p>Внедрить систему напоминаний для студентов оставить отзыв на 2GIS и комментарии в Instagram после ключевых событий (выпускные, хакатоны, открытые дни).</p>
+      </div>
+    </div>
+
+    <span class="section-label reveal">🔵 Долгосрочные цели</span>
+    <div class="rec-grid reveal">
+      <div class="rec-card low">
+        <div class="rec-card__icon">🎯</div>
+        <div class="rec-card__tag tag-low">Долгосрочно</div>
+        <h3>Таргетированная реклама</h3>
+        <p>Запустить рекламные кампании в Instagram на абитуриентов 16–20 лет в Алматы и области. Продвигать истории успеха выпускников и открытые дни.</p>
+      </div>
+      <div class="rec-card low">
+        <div class="rec-card__icon">📊</div>
+        <div class="rec-card__tag tag-low">Долгосрочно</div>
+        <h3>Ежемесячный аналитический отчёт</h3>
+        <p>Автоматизировать сбор метрик и формирование дашборда. Еженедельный мониторинг ER и роста подписчиков. Ежемесячный отчёт для руководства.</p>
+      </div>
+    </div>
+
+    <section class="reveal">
+      <div class="chart-card">
+        <div class="chart-card__header"><h2>Матрица приоритетов</h2><span class="chart-period">Эффект vs Усилия</span></div>
+        <div class="table-wrap">
+          <table class="impact-table">
+            <thead><tr><th>Рекомендация</th><th>Приоритет</th><th>Эффект</th><th>Срок</th></tr></thead>
+            <tbody>
+              <tr><td>Увеличить долю Reels</td><td><span class="badge badge--reel">Высокий</span></td><td><div class="impact-bar"><div style="width:90%;background:#fc8181"></div></div></td><td>1–2 мес.</td></tr>
+              <tr><td>Работа с отзывами 2GIS</td><td><span class="badge badge--reel">Высокий</span></td><td><div class="impact-bar"><div style="width:85%;background:#fc8181"></div></div></td><td>Сразу</td></tr>
+              <tr><td>Оптимизация расписания</td><td><span class="badge badge--video">Средний</span></td><td><div class="impact-bar"><div style="width:60%;background:#f6ad55"></div></div></td><td>2–4 нед.</td></tr>
+              <tr><td>Студенческие амбассадоры</td><td><span class="badge badge--video">Средний</span></td><td><div class="impact-bar"><div style="width:75%;background:#f6ad55"></div></div></td><td>2–3 мес.</td></tr>
+              <tr><td>Таргетированная реклама</td><td><span class="badge badge--photo">Долгосрочно</span></td><td><div class="impact-bar"><div style="width:80%;background:#63b3ed"></div></div></td><td>3–6 мес.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>ITC Analytics · Рекомендации · Апрель 2025</span></footer>
+  </main>
+  <script src="js/ui.js"></script>
+</body>
+</html>
